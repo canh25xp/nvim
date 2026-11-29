@@ -45,3 +45,5 @@ map("n", "<tab>", "<cmd>e #<cr>", { desc = "Switch to Other Buffer" })
 pcall(vim.keymap.del, "n", "<leader>l")
 map("n", "<leader>lz", "<cmd>Lazy<cr>", { desc = "Lazy" })
 map("n", "<leader>le", "<cmd>LazyExtras<cr>", { desc = "Lazy" })
+
+require("config.agents").setup()
