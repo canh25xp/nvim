@@ -42,6 +42,34 @@ local function setup_terminal_exit_keymap(buf)
   })
 end
 
+local function terminal_label(terminal)
+  return string.format("[%d] %s", terminal.buf, vim.api.nvim_buf_get_name(terminal.buf))
+end
+
+local function get_terminals()
+  local terminals = Snacks.terminal.list()
+  table.sort(terminals, function(a, b)
+    return a.buf < b.buf
+  end)
+  if #terminals == 0 then
+    vim.notify("No Snacks terminals")
+  end
+  return terminals
+end
+
+local function pick_terminal()
+  local terminals = get_terminals()
+  if #terminals == 0 then
+    return
+  end
+
+  vim.ui.select(terminals, { prompt = "Open Snacks terminal", format_item = terminal_label }, function(terminal)
+    if terminal and terminal:buf_valid() then
+      terminal:show():focus()
+    end
+  end)
+end
+
 local function send_line_to_terminal()
   -- get the first snacks terminal
   local terms = Snacks.terminal.list()
@@ -131,6 +159,7 @@ return {
   -- stylua: ignore
   keys = {
     { "<C-\\>",       function() Snacks.terminal() end, desc = "Toggle Terminal" },
+    { "<leader>tp",   pick_terminal, desc = "Pick Snacks Terminal" },
     { "<leader>tt",   function() Snacks.terminal(nil, { cwd = LazyVim.root(), count = 0, win = fullscreen_terminal_win }) end, desc = "Terminal Fullscreen" },
     { "<leader>lf",   function() Snacks.terminal({ "lf" }, { win = { style = "lazygit" } }) end, desc = "List Files" },
     { "<leader>ya",   function() Snacks.terminal({ "yazi" }, { win = { style = "lazygit" } }) end, desc = "Yazi" },
