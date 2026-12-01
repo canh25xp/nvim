@@ -31,6 +31,9 @@ require("lazy").setup({
     { import = "lazyvim.plugins.extras.util.chezmoi" },
     { import = "plugins" },
   },
+  git = {
+    filter = false,
+  },
   lockfile = vim.fn.stdpath("config") .. "/.lazy-lock.json",
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
