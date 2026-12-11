@@ -23,6 +23,7 @@ map("n", "<leader>rw", [[<cmd>%s/\s\+$//e|nohlsearch<CR>]], { desc = "Remove tra
 map("n", "<leader>s.", "<cmd>GrepPatterns<cr>", { desc = "Saved grep patterns" })
 map("n", "q;", "q:", { desc = "Command history" })
 map("n", "<leader>qr", "<cmd>restart<cr>", { desc = "Restart neovim" })
+map("n", "<leader>dd", "<cmd>detach<cr>", { desc = "Detach neovim" })
 
 -- Yank, Paste and Delete
 map("n", "<leader>Y", [["+Y]], { desc = "Yank to system clipboad" })
