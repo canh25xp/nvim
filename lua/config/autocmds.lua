@@ -27,15 +27,6 @@ end
 -- autocmd("TermClose", { pattern = "term://*", command = "bdelete" })
 -- autocmd({ "TermOpen", "WinEnter" }, { pattern = "term://*", command = "startinsert", desc = "Auto insert in terminal" })
 
-autocmd("BufEnter", {
-  pattern = "",
-  callback = function()
-    if vim.fn.argc() == 0 and vim.bo.filetype == "" then
-      map("n", "r", "<leader>qr", { desc = "Restore Session", buffer = 0, remap = true })
-    end
-  end,
-})
-
 autocmd({ "VimResized" }, {
   desc = "Resize splits if window got resized",
   group = general,
