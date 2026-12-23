@@ -76,7 +76,6 @@ return {
       "requirements",
       "scss",
       "ssh_config",
-      "tmux",
       "toml",
       "vim",
       "vimdoc",
