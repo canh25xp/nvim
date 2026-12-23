@@ -9,10 +9,10 @@ vim.g.netrw_altv = 1
 vim.g.netrw_list_hide = [[\(^\|\s\s\)\zs\.\S\+]] -- Hide dotfiles
 vim.g.netrw_localcopydircmd = "cp -r" -- Change the copy command
 
-map("n", "n", "%", { desc = "Netrw New file", remap = true, buffer = true })
-map("n", "r", "R", { desc = "Netrw Rename file", remap = true, buffer = true })
-map("n", "H", "gh", { desc = "Netrw Toggle Hidden", remap = true, buffer = true })
-map("n", ".", "gh", { desc = "Netrw Toggle Hidden", remap = true, buffer = true })
-map("n", "h", "-^", { desc = "Netrw go up", remap = true, buffer = true })
-map("n", "l", "l<cr>", { desc = "Netrw open file", remap = true, buffer = true })
-map("n", "P", "<C-w>z", { desc = "Netrw close preview", remap = true, buffer = true })
+map("n", "n", "%", { desc = "Netrw New file", remap = true, buf = 0 })
+map("n", "r", "R", { desc = "Netrw Rename file", remap = true, buf = 0 })
+map("n", "H", "gh", { desc = "Netrw Toggle Hidden", remap = true, buf = 0 })
+map("n", ".", "gh", { desc = "Netrw Toggle Hidden", remap = true, buf = 0 })
+map("n", "h", "-^", { desc = "Netrw go up", remap = true, buf = 0 })
+map("n", "l", "l<cr>", { desc = "Netrw open file", remap = true, buf = 0 })
+map("n", "P", "<C-w>z", { desc = "Netrw close preview", remap = true, buf = 0 })

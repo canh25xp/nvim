@@ -36,7 +36,7 @@ local function setup_terminal_exit_keymap(buf)
   end
 
   vim.keymap.set("t", "jk", "<C-\\><C-n>", {
-    buffer = buf,
+    buf = buf,
     desc = "Exit Terminal Mode",
     silent = true,
   })

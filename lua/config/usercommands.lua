@@ -48,8 +48,9 @@ local function get_patterns_file()
   add_path(vim.fn.stdpath("config") .. "/grep_patterns")
 
   local home
-  if vim.loop and vim.loop.os_homedir then
-    home = vim.loop.os_homedir()
+  local uv = vim.uv or vim.loop
+  if uv and uv.os_homedir then
+    home = uv.os_homedir()
   else
     home = vim.env.HOME
   end
