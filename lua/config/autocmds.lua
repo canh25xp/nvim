@@ -41,7 +41,7 @@ autocmd("TextYankPost", {
   desc = "Highlight yanked text",
   group = general,
   callback = function()
-    vim.highlight.on_yank({ timeout = 200 })
+    vim.hl.hl_op({ timeout = 200 })
   end,
 })
 
