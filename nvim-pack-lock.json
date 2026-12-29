@@ -5,6 +5,11 @@
       "src": "https://github.com/catppuccin/nvim",
       "version": "2.0.0 - 3.0.0"
     },
+    "mason.nvim": {
+      "rev": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d",
+      "src": "https://github.com/mason-org/mason.nvim",
+      "version": "2.0.0 - 3.0.0"
+    },
     "mini.nvim": {
       "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
       "src": "https://github.com/nvim-mini/mini.nvim",
