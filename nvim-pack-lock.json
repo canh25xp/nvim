@@ -4,6 +4,11 @@
       "rev": "605b4603797de970e9f3a4238c199c850da03186",
       "src": "https://github.com/catppuccin/nvim",
       "version": "2.0.0 - 3.0.0"
+    },
+    "mini.nvim": {
+      "rev": "f611abdd2ce4fc5851ff971b914848c98054fe46",
+      "src": "https://github.com/nvim-mini/mini.nvim",
+      "version": "0.0.0 - 1.0.0"
     }
   }
 }
