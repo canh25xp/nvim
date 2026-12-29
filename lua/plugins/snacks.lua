@@ -112,7 +112,6 @@ local function keys()
   map("n", "<leader>lf", function() Snacks.terminal({ "lf" }, { win = { style = "lazygit" } }) end, { desc = "List Files" })
   map("n", "<leader>ya", function() Snacks.terminal({ "yazi" }, { win = { style = "lazygit" } }) end, { desc = "Yazi" })
   map("n", "<leader>bt", function() Snacks.terminal({ "btm" }, { win = { style = "lazygit" } }) end, { desc = "Bottom" })
-  map("n", "<leader>aa", function() require("common.agents").agents() end, { desc = "Agent" })
   map("n", "<leader>rr", send_line_to_terminal, { desc = "Run current line" })
   -- Other
   map("n", "<leader>z", function() Snacks.zen() end, { desc = "Toggle Zen Mode" })

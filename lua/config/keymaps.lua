@@ -173,3 +173,6 @@ map("n", "<leader><tab><tab>", "<cmd>tabnew<cr>", { desc = "Create New Tab" })
 map("n", "<leader><tab>n", "<cmd>tabnext<cr>", { desc = "Next Tab" })
 map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Delete Tab" })
 map("n", "<leader><tab>p", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
+
+-- AI agents
+require("config.agents").setup()
