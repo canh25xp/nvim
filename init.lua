@@ -18,14 +18,6 @@ vim.g.loaded_python3_provider = 0 -- Disable python provider
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
-
-local specs = vim.tbl_map(dofile, vim.fn.glob(vim.fn.stdpath("config") .. "/lua/plugins/*.lua", false, true))
-vim.pack.add(specs, { confirm = false })
-for _, spec in ipairs(specs) do
-  if spec.data and spec.data.setup then
-    spec.data.setup()
-  end
-end
-
+require("config.plugins")
 require("config.usercommands")
 require("config.lsp")
