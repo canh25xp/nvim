@@ -18,10 +18,14 @@ vim.g.loaded_python3_provider = 0 -- Disable python provider
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
-if vim.fn.has("nvim-0.12") == 1 then
-  require("config.pack")
-else
-  require("config.lazy")
+
+local specs = vim.tbl_map(dofile, vim.fn.glob(vim.fn.stdpath("config") .. "/lua/plugins/*.lua", false, true))
+vim.pack.add(specs, { confirm = false })
+for _, spec in ipairs(specs) do
+  if spec.data and spec.data.setup then
+    spec.data.setup()
+  end
 end
+
 require("config.usercommands")
 require("config.lsp")
