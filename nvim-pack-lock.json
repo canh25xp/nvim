@@ -62,6 +62,11 @@
       "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
+    "persistence.nvim": {
+      "rev": "c45ff862b53ce07a853a753fb0b33e148dbb99d2",
+      "src": "https://github.com/folke/persistence.nvim",
+      "version": "3.0.0 - 4.0.0"
+    },
     "snacks.nvim": {
       "rev": "e620d0144be6c3fba16026e94a98d4a56d56f1d1",
       "src": "https://github.com/folke/snacks.nvim",
