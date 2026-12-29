@@ -10,6 +10,11 @@
       "src": "https://github.com/nvim-mini/mini.nvim",
       "version": "0.0.0 - 1.0.0"
     },
+    "nvim-lspconfig": {
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
+      "src": "https://github.com/neovim/nvim-lspconfig",
+      "version": "2.0.0 - 3.0.0"
+    },
     "nvim-treesitter": {
       "rev": "33948e31a38c921755a24f0b9edfdce29d257482",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
