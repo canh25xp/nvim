@@ -1,3 +1,43 @@
+local function setup_terminal_exit_keymap(buf)
+  local terminal = vim.b[buf].snacks_terminal
+  local cmd = terminal and terminal.cmd
+
+  if type(cmd) == "table" then
+    cmd = cmd[1]
+  end
+
+  if type(cmd) == "string" then
+    cmd = vim.fn.fnamemodify(cmd, ":t")
+  end
+
+  -- Only map for shell terminals (no explicit command), not tool UIs like lazygit/btm/yazi.
+  if cmd ~= nil then
+    return
+  end
+
+  vim.keymap.set("t", "jk", "<C-\\><C-n>", { buffer = buf, desc = "Exit Terminal Mode", silent = true })
+  vim.keymap.set("t", "<C-h>", [[<cmd>wincmd h<cr>]], { buffer = buf, desc = "Focus left" })
+  vim.keymap.set("t", "<C-l>", [[<cmd>wincmd l<cr>]], { buffer = buf, desc = "Focus right" })
+  vim.keymap.set("t", "<C-j>", [[<cmd>wincmd j<cr>]], { buffer = buf, desc = "Focus lower" })
+  vim.keymap.set("t", "<C-k>", [[<cmd>wincmd k<cr>]], { buffer = buf, desc = "Focus upper" })
+end
+
+local function send_line_to_terminal()
+  -- get the first snacks terminal
+  local terms = Snacks.terminal.list()
+  if #terms == 0 then
+    print("No terminal open")
+    return
+  end
+
+  local term = terms[1]
+  local chan = vim.b[term.buf].terminal_job_id
+
+  local line = vim.api.nvim_get_current_line()
+
+  vim.fn.chansend(chan, line .. "\n")
+end
+
 local function keys()
   local map = vim.keymap.set
 
@@ -8,6 +48,7 @@ local function keys()
   map("n", "<leader>/", function() Snacks.picker.grep() end, { desc = "Grep" })
   map("n", "<leader>:", function() Snacks.picker.command_history() end, { desc = "Command History" })
   map("n", "<leader>e", function() Snacks.explorer() end, { desc = "File Explorer" })
+  map("n", "<leader>n", function() Snacks.notifier.show_history() end, { desc = "Notification History" })
   -- Find
   map("n", "<leader>fb", function() Snacks.picker.buffers() end, { desc = "Buffers" })
   map("n", "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, { desc = "Find Config File" })
@@ -68,7 +109,63 @@ local function keys()
   map({ "n", "t" }, "<C-_>", function() Snacks.terminal() end, { desc = "which_key_ignore" })
   map("n", "<leader>tt", function() Snacks.terminal(nil, { win = { position = "float", width = 0, height = 0, border = "none" } }) end, { desc = "Terminal Fullscreen" })
   map("n", "<leader>gg", function() Snacks.lazygit() end, { desc = "Lazygit" })
+  map("n", "<leader>lf", function() Snacks.terminal({ "lf" }, { win = { style = "lazygit" } }) end, { desc = "List Files" })
+  map("n", "<leader>ya", function() Snacks.terminal({ "yazi" }, { win = { style = "lazygit" } }) end, { desc = "Yazi" })
+  map("n", "<leader>bt", function() Snacks.terminal({ "btm" }, { win = { style = "lazygit" } }) end, { desc = "Bottom" })
+  map("n", "<leader>aa", function() require("common.agents").agents() end, { desc = "Agent" })
+  map("n", "<leader>rr", send_line_to_terminal, { desc = "Run current line" })
+  -- Other
+  map("n", "<leader>z", function() Snacks.zen() end, { desc = "Toggle Zen Mode" })
+  map("n", "<leader>Z", function() Snacks.zen.zoom() end, { desc = "Toggle Zoom" })
+  map("n", "<leader>.", function() Snacks.scratch() end, { desc = "Toggle Scratch Buffer" })
+  map("n", "<leader>S", function() Snacks.scratch.select() end, { desc = "Select Scratch Buffer" })
+  map("n", "<leader>cR", function() Snacks.rename.rename_file() end, { desc = "Rename File" })
+  map({ "n", "v" }, "<leader>gB", function() Snacks.gitbrowse() end, { desc = "Git Browse" })
+  map("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Dismiss All Notifications" })
+  map({ "n", "t" }, "]]", function() Snacks.words.jump(vim.v.count1) end, { desc = "Next Reference" })
+  map({ "n", "t" }, "[[", function() Snacks.words.jump(-vim.v.count1) end, { desc = "Prev Reference" })
+  map("n", "<leader>N", function()
+    Snacks.win({
+      file = vim.api.nvim_get_runtime_file("doc/news.txt", false)[1],
+      width = 0.6,
+      height = 0.6,
+      wo = { spell = false, wrap = false, signcolumn = "yes", statuscolumn = " ", conceallevel = 3 },
+    })
+  end, { desc = "Neovim News" })
   -- stylua: ignore end
+end
+
+local function extras()
+  -- Setup some globals for debugging
+  _G.dd = function(...)
+    Snacks.debug.inspect(...)
+  end
+  _G.bt = function()
+    Snacks.debug.backtrace()
+  end
+
+  -- Override print to use snacks for `:=` command
+  if vim.fn.has("nvim-0.11") == 1 then
+    ---@diagnostic disable-next-line: duplicate-set-field
+    vim._print = function(_, ...)
+      dd(...)
+    end
+  else
+    vim.print = _G.dd
+  end
+
+  -- Create some toggle mappings
+  Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+  Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
+  Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
+  Snacks.toggle.diagnostics():map("<leader>ud")
+  Snacks.toggle.line_number():map("<leader>ul")
+  Snacks.toggle.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }):map("<leader>uc")
+  Snacks.toggle.treesitter():map("<leader>uT")
+  Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+  Snacks.toggle.inlay_hints():map("<leader>uh")
+  Snacks.toggle.indent():map("<leader>ug")
+  Snacks.toggle.dim():map("<leader>uD")
 end
 
 return {
@@ -78,12 +175,109 @@ return {
   data = {
     setup = function()
       require("snacks").setup({
-        picker = { enabled = true },
+        terminal = {
+          win = {
+            on_buf = function(self)
+              setup_terminal_exit_keymap(self.buf)
+            end,
+            wo = {
+              winbar = "",
+            },
+            keys = {
+              hide_slash = { "<C-\\>", "hide", desc = "Hide Terminal", mode = { "t", "n" } },
+            },
+          },
+        },
+        bigfile = {
+          setup = function(ctx)
+            if vim.fn.exists(":NoMatchParen") ~= 0 then
+              vim.cmd([[NoMatchParen]])
+            end
+            Snacks.util.wo(0, { foldmethod = "manual", statuscolumn = "", conceallevel = 0 })
+            vim.b.completion = false
+            vim.b.minianimate_disable = true
+            vim.b.minihipatterns_disable = true
+            vim.b.snacks_animate = false
+            vim.schedule(function()
+              if vim.api.nvim_buf_is_valid(ctx.buf) then
+                vim.bo[ctx.buf].syntax = ctx.ft
+              end
+            end)
+          end,
+        },
+        dashboard = {
+          -- The default "startup" section requires lazy.nvim
+          sections = {
+            { section = "header" },
+            { section = "keys", gap = 1, padding = 1 },
+          },
+          preset = {
+            -- stylua: ignore
+            ---@type snacks.dashboard.Item[]
+            keys = {
+              { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
+              { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
+              { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
+              { icon = " ", key = ".", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
+              { icon = " ", key = "c", desc = "Config", action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})" },
+              { icon = " ", key = "r", desc = "Restore Session", action = ":lua require('persistence').load()" },
+              { icon = "󰒲 ", key = "p", desc = "Pack List", action = ":lua vim.pack.update(nil, { offline = true })" },
+              { icon = "󰚰 ", key = "u", desc = "Pack Upgrade", action = ":lua vim.pack.update()" },
+              { icon = " ", key = "q", desc = "Quit", action = ":qa" },
+            },
+          },
+        },
+
         explorer = { enabled = true },
-        -- The default "startup" section requires lazy.nvim
-        dashboard = { enabled = true, sections = { { section = "header" }, { section = "keys", gap = 1, padding = 1 } } },
+        indent = { enabled = true },
+        input = { enabled = true },
+        notifier = {
+          enabled = true,
+          timeout = 3000,
+        },
+        picker = {
+          sources = {
+            files = {
+              layout = {
+                fullscreen = true,
+              },
+            },
+            grep = {
+              layout = {
+                fullscreen = true,
+              },
+            },
+            explorer = {
+              win = {
+                list = {
+                  keys = {
+                    ["<A-h>"] = false,
+                    ["<A-i>"] = false,
+                  },
+                },
+              },
+            },
+          },
+        },
+        quickfile = { enabled = true },
+        scroll = {
+          enabled = not vim.g.is_windows,
+        },
+        statuscolumn = { enabled = true },
+        words = { enabled = true },
+        styles = {
+          lazygit = {
+            height = 0,
+            width = 0,
+            border = "none",
+          },
+          notification = {
+            wo = { wrap = true }, -- Wrap notifications
+          },
+        },
       })
       keys()
+      extras()
     end,
   },
 }
