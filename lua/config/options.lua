@@ -27,7 +27,7 @@ vim.g.loaded_node_provider = 0
 vim.g.loaded_python3_provider = 0
 
 vim.opt.cmdheight = vim.g.dynamic_cmdheight and 0 or 1
-vim.opt.sessionoptions:append({ "globals", "skiprtp" })
+vim.opt.sessionoptions = { "buffers", "curdir", "folds", "globals", "skiprtp", "help", "tabpages", "winsize" }
 vim.opt.completeopt = "menu,menuone,noselect"
 vim.opt.termguicolors = true -- True color support
 vim.opt.number = true
