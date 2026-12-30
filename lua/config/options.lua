@@ -1,3 +1,15 @@
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+vim.g.have_nerd_font = true
+vim.g.dynamic_cmdheight = true
+vim.g.is_windows = vim.fn.has("win32") == 1 or vim.fn.has("win64") == 1
+vim.g.is_linux = vim.fn.has("unix") == 1
+vim.g.is_android = vim.fn.has("android") == 1
+vim.g.is_wsl = vim.fn.has("wsl") == 1
+vim.g.is_mac = vim.fn.has("mac") == 1
+vim.g.path_sep = vim.g.is_windows and ";" or ":"
+vim.g.is_headless = #vim.api.nvim_list_uis() == 0
+
 -- Disable default rtp plugins (shared by lazy.nvim and vim.pack paths)
 vim.g.loaded_gzip = 1
 vim.g.loaded_matchit = 1
@@ -7,6 +19,12 @@ vim.g.loaded_tarPlugin = 1
 vim.g.loaded_tohtml = 1
 vim.g.loaded_tutor = 1
 vim.g.loaded_zipPlugin = 1
+
+-- Disable perl, ruby, node, and python provider
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+vim.g.loaded_node_provider = 0
+vim.g.loaded_python3_provider = 0
 
 vim.opt.cmdheight = vim.g.dynamic_cmdheight and 0 or 1
 vim.opt.sessionoptions:append({ "globals", "skiprtp" })
