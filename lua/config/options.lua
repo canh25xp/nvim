@@ -71,16 +71,6 @@ vim.opt.spelloptions = "camel"
 vim.opt.foldlevel = 99
 vim.opt.exrc = true
 
-vim.opt.fillchars = {
-  horiz = "━",
-  horizup = "┻",
-  horizdown = "┳",
-  vert = "┃",
-  vertleft = "┫",
-  vertright = "┣",
-  verthoriz = "╋",
-}
-
 if vim.g.is_windows then
   vim.o.shell = "pwsh"
   vim.o.shellcmdflag = "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;"
